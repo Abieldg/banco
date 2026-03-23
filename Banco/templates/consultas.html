@@ -1,0 +1,34 @@
+{% extends 'formato.html' %}
+
+{% block section%}
+
+    <div class="container mt-4">
+        <table class="table border border-dark-subtle table-striped">
+            <thead class="table-dark">
+                <tr>
+                    <th>DPI</th>
+                    <th>NOMBRE</th>
+                    <th>TELEFONO</th>
+                    <th>CUENTAS</th>
+                    <th>TRANSFERENCIAS</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for cli in clientes %}
+                    <tr>
+                        <td>{{cli.dpi}}</td>
+                        <td>{{cli.nombre}}</td>
+                        <td>{{cli.telefono}}</td>
+                        <td>
+                            <a href="{% url 'ver_cuentas_cliente' cli.dpi %}" class="btn btn-outline-dark"><i>Ver Cuentas</i></a>
+                        </td>
+                        <td>
+                            <a href="{% url 'transferencia' cli.dpi %}" class="btn btn-outline-dark"><i>Realizar Transferencia</i></a>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+{% endblock section %}

@@ -1,0 +1,32 @@
+{% extends 'formato.html' %}
+
+{% block section%}
+
+    <div class="container mt-4">
+        <table class="table border border-dark-subtle table-striped">
+            <thead class="table-dark">
+                <tr>
+                    <th>No. de Cuenta</th>
+                    <th>Tipo de Cuenta</th>
+                    <th>Cliente</th>
+                    <th>Saldo</th>
+                     <th>Historial</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for cuenta in cliente.cuentas.all %}
+                    <tr>
+                        <td>{{cuenta.numero_cuenta}}</td>
+                        <td>{{cuenta.tipo_cuenta}}</td>
+                        <td>{{cliente.nombre}}</td>
+                        <td>{{cuenta.saldo}}</td>
+                        <td>
+                            <a href="{% url 'historial' cuenta.numero_cuenta %}" class="btn btn-outline-dark"><i>Historial</i></a>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+{% endblock section %}

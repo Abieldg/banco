@@ -1,0 +1,59 @@
+{% extends 'formato.html' %}
+
+{% block section%}
+
+    <div class="container">
+        <div class="row justify-content-end">
+            <div class="col mt-4">   
+                <form action="/filtrar/" method="GET">
+                    <div class="row"> 
+                        <input type="hidden" name="cuenta" id="cuenta" value="{{numero_cuenta}}">
+                        <div class="col">
+                            <input type="date" name="fecha" id="fecha" class="form-control">
+                        </div>
+                        <div class="col">
+                            <button type="submit" class="btn btn-outline-dark" >Filtrar</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="col mt-4">
+                <a href="{% url 'ver_cuentas_cliente' cliente_id %}" class="btn btn-outline-dark "><i>Regresar</i></a>
+            </div>
+        </div>
+    </div>
+
+
+
+
+
+
+    
+    
+
+    <div class="container mt-4">
+        <table class="table border border-dark-subtle table-striped">
+            <thead class="table-dark">
+                <tr>
+                    <th>ID</th>
+                    <th>CUENTA</th>
+                    <th>TIPO</th>
+                    <th>MONTO</th>
+                    <th>FECHA</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for tr in transacciones %}
+                    <tr>
+                        <td>{{tr.id}}</td>
+                        <td>{{tr.cuenta}}</td>
+                        <td>{{tr.tipo}}</td>
+                        <td>{{tr.monto}}</td>
+                        <td>{{tr.fecha}}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+{% endblock section %}

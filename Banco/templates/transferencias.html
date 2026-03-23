@@ -1,0 +1,57 @@
+{% extends 'formato.html' %}
+
+{% block section%}
+
+    <div class="container border border-info">
+                <form action="/realizar_transferencia/" method="POST"> {% csrf_token%}
+                    <div class="row mt-4 justify-content-center">
+                        <div class="col-4">
+                            <label for="cuenta_origen">Cuenta de Origen</label>
+                            <select name="cuenta_origen" id="cuenta_origen" class="form-select" required>
+                                {% for cuenta in cliente.cuentas.all %}
+                                    <option value="{{cuenta.numero_cuenta}}">{{cuenta.numero_cuenta}} - {{cuenta.tipo_cuenta}} - {{cliente.nombre}}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="row mt-4 justify-content-center">
+                        <div class="col-4">
+                            <label for="cuenta_destino">Cuenta de Destino</label>
+                            <select name="cuenta_destino" id="cuenta_destino" class="form-select" required>
+                                {% for cuenta in cuentas %}
+                                <option value="{{cuenta.numero_cuenta}}">{{cuenta.numero_cuenta}} - {{cuenta.tipo_cuenta}} - {{cuenta.cliente.nombre}} </option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                    </div>
+                    <div class="row mt-4 justify-content-center">
+                        <div class="col-4">
+                            <label for="monto">Monto</label>
+                            <input type="number" name="monto" id="monto" class="form-control" required>
+                        </div>
+                    </div>
+                    <div class="row mt-4  mb-4 justify-content-center">
+                        <div class="col-1">
+                            <button type="submit" class="btn btn-outline-success"> Transferir </button>
+                        </div>
+                    </div>
+                </form>
+    </div>
+
+
+    
+<script>
+    {% if messages %}
+            {% for message in messages%}
+                    Swal.fire({
+                        icon:'{{message.tags}}',
+                        title:'{{message}}',
+                        showConfirmButton: false,
+                        timer:2000
+                    })
+            {% endfor%}
+        {% endif%}
+</script>
+
+{% endblock section %}
